@@ -1,0 +1,119 @@
+const [secureText, setSecureText] = useState<boolean>(true);
+
+  return (
+    <View style={styles.container}>
+      {/* Logo Placeholder */}
+      <View style={styles.logoContainer}>
+        <Text style={styles.logoText}>jago</Text>
+        <Text style={styles.logoSubText}>POS</Text>
+      </View>
+=======
+const LoginScreen: React.FC<Props> = ({ navigation }) => {
+  const [secureText, setSecureText] = useState<boolean>(true);
+  const [email, setEmail] = React.useState<string>('');
+  const [password, setPassword] = React.useState<string>('');
+
+  const handleLogin = () => {
+    if (!email) {
+      alert('Email harus diisi');
+      return;
+    }
+    if (!password) {
+      alert('Password harus diisi');
+      return;
+    }
+    if (email === 'owner@gmail.com' && password === 'password') {
+      navigation.navigate('Cashier');
+    } else {
+      alert('Login gagal: Email atau password salah');
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* Logo Placeholder */}
+      <View style={styles.logoContainer}>
+        <Text style={styles.logoText}>jago</Text>
+        <Text style={styles.logoSubText}>POS</Text>
+      </View>
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+      {/* Input Email */}
+      <Text style={styles.label}>Email</Text>
+      <View style={styles.inputContainer}>
+        <Feather name="mail" size={20} color="#666" style={{ marginRight: 10 }} />
+        <TextInput 
+          style={styles.input} 
+          placeholder="owner@gmail.com" 
+          value="owner@gmail.com" // Hardcoded value for demo
+          placeholderTextColor="#999"
+        />
+      </View>
+=======
+      {/* Input Email */}
+      <Text style={styles.label}>Email</Text>
+      <View style={styles.inputContainer}>
+        <Feather name="mail" size={20} color="#666" style={{ marginRight: 10 }} />
+        <TextInput 
+          style={styles.input} 
+          placeholder="owner@gmail.com" 
+          value={email}
+          onChangeText={setEmail}
+          placeholderTextColor="#999"
+          autoCapitalize="none"
+          keyboardType="email-address"
+        />
+      </View>
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+      {/* Input Password */}
+      <Text style={styles.label}>Password</Text>
+      <View style={styles.inputContainer}>
+        <Feather name="lock" size={20} color="#666" style={{ marginRight: 10 }} />
+        <TextInput 
+          style={styles.input} 
+          placeholder="Masukkan password" 
+          secureTextEntry={secureText}
+          placeholderTextColor="#999"
+        />
+        <TouchableOpacity onPress={() => setSecureText(!secureText)}>
+          <Feather name={secureText ? "eye" : "eye-off"} size={20} color="#666" />
+        </TouchableOpacity>
+      </View>
+=======
+      {/* Input Password */}
+      <Text style={styles.label}>Password</Text>
+      <View style={styles.inputContainer}>
+        <Feather name="lock" size={20} color="#666" style={{ marginRight: 10 }} />
+        <TextInput 
+          style={styles.input} 
+          placeholder="Masukkan password" 
+          secureTextEntry={secureText}
+          placeholderTextColor="#999"
+          value={password}
+          onChangeText={setPassword}
+        />
+        <TouchableOpacity onPress={() => setSecureText(!secureText)}>
+          <Feather name={secureText ? "eye" : "eye-off"} size={20} color="#666" />
+        </TouchableOpacity>
+      </View>
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+      {/* Tombol Masuk */}
+      <TouchableOpacity 
+        style={styles.button}
+        onPress={() => navigation.navigate('Cashier')}
+      >
+        <Text style={styles.buttonText}>Masuk</Text>
+      </TouchableOpacity>
+=======
+      {/* Tombol Masuk */}
+      <TouchableOpacity 
+        style={styles.button}
+        onPress={handleLogin}
+      >
+        <Text style={styles.buttonText}>Masuk</Text>
+      </TouchableOpacity>
